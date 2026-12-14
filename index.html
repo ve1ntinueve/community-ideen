@@ -1,0 +1,262 @@
+TEST123<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community-Ideen 2027 – onOffice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f7;color:#333;font:16px/1.75 Rubik,Helvetica,Arial,sans-serif}
+a{color:#102027}a:hover{color:#3F9DE4}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #3F9DE4;outline-offset:2px}
+h1,h2,h3{color:#102027;margin:0;font-weight:600}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.pill-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 20px;border:1px solid #3F9DE4;border-radius:32px;text-decoration:none;font-size:14px;font-weight:500;color:#102027}
+header.top{background:#fff}
+header.top .wrap{min-height:90px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:20px}
+.divider{width:1px;height:28px;background:#d8d8d8}
+.hero{position:relative;overflow:hidden;background:#102027;color:#fff}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;display:block}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,32,39,.92) 0%,rgba(16,32,39,.78) 50%,rgba(16,32,39,.35) 100%)}
+.hero .wrap{position:relative;padding-top:96px;padding-bottom:104px}
+.hero-main{max-width:640px;display:flex;flex-direction:column;gap:20px}
+.badge{align-self:flex-start;background:#FEC600;color:#102027;font-size:14px;font-weight:500;border-radius:32px;padding:6px 16px;line-height:1.4}
+.hero h1{font-size:56px;line-height:1.2;color:#fff}
+.hero p{margin:0;font-size:20px;line-height:1.6;font-weight:300;max-width:54ch}
+main.wrap{padding-top:56px;padding-bottom:80px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.col{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:20px}
+aside{flex:1 1 300px;display:flex;flex-direction:column;gap:20px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.bar h2{font-size:30px;line-height:1.3}
+.seg{display:flex;gap:6px;background:#fff;border-radius:32px;padding:4px}
+.seg button{min-height:40px;border:0;border-radius:32px;padding:6px 16px;font-size:14px;font-weight:500;background:transparent;color:#102027}
+.seg button[aria-pressed="true"]{background:#102027;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:40px;border-radius:32px;padding:7px 16px;font-size:14px;line-height:1.4;color:#102027;font-weight:400;border:1px solid #d8d8d8;background:#fff}
+.chip.sm{min-height:36px;padding:5px 14px;font-size:13px}
+.chip[aria-pressed="true"]{font-weight:500;border:2px solid #3F9DE4;background:#e3f1fc}
+.muted{color:#6b6b6b}
+.empty{margin:0;background:#fff;border-radius:16px;padding:24px;color:#6b6b6b}
+.card{background:#fff;border-radius:24px;overflow:hidden;border:2px solid transparent}
+.card.open{border-color:#3F9DE4}
+.card-row{display:flex;flex-wrap:wrap}
+.card-row img{flex:0 0 180px;width:180px;min-height:180px;object-fit:cover;display:block;background:#102027}
+.card-body{flex:1 1 320px;min-width:0;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:21px;line-height:1.35;font-weight:500}
+.card p{margin:0;font-size:15px;line-height:1.6}
+.status{font-size:13px;font-weight:500;border-radius:32px;padding:2px 12px;line-height:1.6;border:1px solid}
+.st-review{background:#fff;color:#102027;border-color:#b8b8b8}
+.st-planned{background:#e3f1fc;color:#102027;border-color:#3F9DE4}
+.st-work{background:#FEC600;color:#102027;border-color:#FEC600}
+.st-done{background:#102027;color:#fff;border-color:#102027}
+.linkbtn{align-self:flex-start;min-height:40px;border:0;background:none;padding:4px 0;font-size:14px;font-weight:500;color:#102027;text-decoration:underline;text-decoration-color:#3F9DE4;text-underline-offset:4px}
+.vote-wrap{flex:0 0 140px;padding:22px 24px 22px 0;display:flex;align-items:center;justify-content:center}
+.vote{width:112px;min-height:112px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid #d8d8d8;background:#fff;color:#102027}
+.vote .n{font-size:26px;font-weight:600;line-height:1.1}
+.vote .l{font-size:12px;font-weight:500;line-height:1.3}
+.vote.on{background:#3F9DE4;border-color:#3F9DE4;color:#fff}
+.vote.full{background:#f0f0f0;border-color:#e3e3e3;color:#6b6b6b;cursor:not-allowed}
+.vote.done{color:#6b6b6b;cursor:not-allowed}
+.detail{border-top:1px solid #ececec;padding:24px;display:flex;flex-wrap:wrap;gap:24px;background:#fbfbfb}
+.detail>div{flex:1 1 280px;display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-size:13px;font-weight:500;color:#6b6b6b;text-transform:uppercase;letter-spacing:.06em}
+.pm{margin:0;font-size:15px;line-height:1.6;color:#102027;background:#e3f1fc;border-radius:16px;padding:14px 18px}
+.cm{background:#fff;border:1px solid #ececec;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.55}
+.cm b{font-weight:500;color:#102027}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#102027;line-height:1.4}
+label.f select,label.f textarea,label.f input{border:1px solid #d8d8d8;background:#fff;border-radius:8px;padding:0 14px;font-size:15px;font-weight:400;height:48px}
+label.f textarea{padding:12px 14px;min-height:96px;height:auto;resize:vertical}
+.btn{align-self:flex-start;min-height:48px;padding:10px 28px;border:1px solid #3F9DE4;border-radius:32px;background:#3F9DE4;color:#fff;font-size:16px;font-weight:600}
+.ok{margin:0;font-size:14px;font-weight:500;color:#102027}
+.box{background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.box h2{font-size:20px;line-height:1.35}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.5}
+.steps li{display:flex;gap:12px}
+.steps span{flex:none;width:28px;height:28px;border-radius:50%;background:#102027;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.legend{display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5}
+.legend .status{padding:2px 10px}
+.idea{background:#102027;color:#fff}
+.idea h2{color:#fff}
+.idea label.f{color:#fff}
+.idea label.f input,.idea label.f textarea{border:0;color:#102027}
+.idea .btn{background:#FEC600;border-color:#FEC600;color:#102027}
+.idea .ghost{align-self:flex-start;min-height:44px;padding:8px 22px;border:1px solid #fff;border-radius:32px;background:transparent;color:#fff;font-size:15px;font-weight:500}
+footer{background:#102027;color:#d8d8d8}
+footer .wrap{padding:32px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:14px}
+.wordmark{font-weight:600;font-size:22px;color:#fff}.wordmark span{color:#3F9DE4}
+[hidden]{display:none!important}
+@media (max-width:640px){.hero h1{font-size:38px}.card-row img{flex-basis:100%;width:100%;height:160px;min-height:0}.vote-wrap{flex-basis:100%;padding:0 24px 22px;justify-content:flex-start}.vote{width:100%;min-height:64px;flex-direction:row;gap:10px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<div class="brand"><img src="https://raw.githubusercontent.com/ve1ntinueve/release-feedback/main/onoffice-logo.png" alt="onOffice – always on your side" style="height:48px;width:auto;display:block"><span class="divider"></span><span style="font-weight:500;color:#102027">Community-Ideen</span></div>
+<a class="pill-link" href="#idee">Eigene Idee vorschlagen
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></a>
+</div>
+</header>
+
+<section class="hero">
+<img class="bg" src="https://onoffice.com/app/uploads/2024/06/00-product-management-mann-frau-laptop-beitragsbild.jpg" alt="">
+<div class="shade" aria-hidden="true"></div>
+<div class="wrap">
+<div class="hero-main">
+<span class="badge">Gestalten Sie onOffice mit</span>
+<h1>Woran sollen wir als Nächstes arbeiten?</h1>
+<p>Unser Produktmanagement stellt hier Ideen vor, die gerade geprüft, geplant oder entwickelt werden. Stimmen Sie ab, was Ihnen im Alltag am meisten hilft – und sagen Sie uns, warum.</p>
+</div>
+</div>
+</section>
+
+<main class="wrap">
+<div class="col">
+<div class="bar">
+<h2>Ideen auf dem Tisch</h2>
+<div class="seg" role="group" aria-label="Sortierung">
+<button type="button" data-sort="top" aria-pressed="true">Beliebteste</button>
+<button type="button" data-sort="new" aria-pressed="false">Neueste</button>
+</div>
+</div>
+<div class="chips" id="statusChips"></div>
+<div class="chips" id="areaChips"><span class="muted" style="font-size:14px;margin-right:4px">Bereich:</span></div>
+<p class="empty" id="empty" hidden>Zu dieser Auswahl gibt es gerade keine Ideen.</p>
+<div id="list" style="display:flex;flex-direction:column;gap:20px"></div>
+</div>
+
+<aside>
+<section class="box">
+<h2>So funktioniert es</h2>
+<ol class="steps">
+<li><span>1</span>Ideen ansehen und nach Status oder Bereich filtern</li>
+<li><span>2</span>Bis zu 5 Stimmen auf Ihre Favoriten verteilen</li>
+<li><span>3</span>Kurz sagen, wofür Sie die Funktion bräuchten</li>
+</ol>
+</section>
+<section class="box">
+<h2>Was die Status bedeuten</h2>
+<div class="legend">
+<div><span class="status st-review">In Prüfung</span> Wir sammeln Bedarf und Feedback.</div>
+<div><span class="status st-planned">Geplant</span> Steht auf der Planung, Details offen.</div>
+<div><span class="status st-work">In Arbeit</span> Wird gerade entwickelt.</div>
+<div><span class="status st-done">Umgesetzt</span> Ist in einem Release erschienen.</div>
+</div>
+</section>
+<section class="box idea" id="idee">
+<h2>Eigene Idee vorschlagen</h2>
+<div id="ideaDone" hidden style="display:flex;flex-direction:column;gap:12px">
+<p role="status" style="margin:0;font-size:15px;line-height:1.6">Danke! Ihre Idee wird vom Produktmanagement gesichtet und erscheint nach Prüfung hier im Board.</p>
+<button type="button" class="ghost" id="ideaAgain">Weitere Idee</button>
+</div>
+<form id="ideaForm" style="display:flex;flex-direction:column;gap:12px">
+<label class="f">Titel<input name="t" placeholder="z. B. Serienbrief direkt aus der App"></label>
+<label class="f">Was soll es lösen?<textarea name="d"></textarea></label>
+<button type="submit" class="btn">Idee einreichen</button>
+</form>
+</section>
+</aside>
+</main>
+
+<footer>
+<div class="wrap">
+<span style="display:flex;align-items:center;gap:16px"><span class="wordmark">on<span>Office</span></span><span>Community-Ideen</span></span>
+<span>Prototyp mit Beispielideen – keine echten Planungsstände.</span>
+</div>
+</footer>
+
+<script>
+const IMG=n=>["https://onoffice.com/app/uploads/2025/12/01-2026-Release-Website-Beitragsbild.jpg","https://onoffice.com/app/uploads/2026/02/02-2026-Release-Website-Beitragsbild.jpg","https://onoffice.com/app/uploads/2026/03/03-2026-Release-Website-Beitragsbild.jpg","https://onoffice.com/app/uploads/2026/03/04-2026-Release-Website-Beitragsbild.jpg","https://onoffice.com/app/uploads/2026/05/05-2026-Release-Website-Beitragsbild.jpg","https://onoffice.com/app/uploads/2026/06/06-2026-Release-Website-Beitragsbild.jpg","https://onoffice.com/app/uploads/2026/07/07-2026-Release-Website-Beitragsbild.jpg","https://onoffice.com/app/uploads/2026/08/08-2026-Release-Website-Beitragsbild.jpg"][n-1];
+const IDEAS=[
+{id:1,st:"work",area:"KI",votes:214,age:5,title:"Exposé-Texte per KI in mehreren Sprachen",desc:"Aus den Objektdaten einen fertigen Exposé-Text erzeugen – auf Wunsch gleich auf Englisch, Spanisch oder Französisch.",pm:"Erste Version läuft intern im Test. Wir klären noch, wie Sie Tonalität und Länge vorgeben können.",cm:[{who:"Makler aus Köln",text:"Für unsere Mallorca-Objekte wäre Spanisch und Englisch Gold wert."},{who:"Teamleitung, Hamburg",text:"Bitte mit Freigabe-Schritt, bevor es aufs Portal geht."}]},
+{id:2,st:"planned",area:"App",votes:178,age:12,title:"Offline-Modus für Besichtigungen",desc:"Objekt, Exposé und Fragebogen vorab laden und im Funkloch vor Ort trotzdem alles erfassen.",pm:"Ist für die erste Jahreshälfte eingeplant. Uns interessiert: Welche Daten brauchen Sie offline unbedingt?",cm:[{who:"Außendienst, Eifel",text:"Gerade auf dem Land ein Riesenthema."}]},
+{id:3,st:"review",area:"Kommunikation",votes:166,age:2,title:"WhatsApp-Verlauf direkt am Kontakt",desc:"Nachrichten mit Interessenten landen automatisch als Aktivität am Kontakt – ohne Copy & Paste.",pm:"Wir prüfen gerade die rechtlichen und technischen Rahmenbedingungen. Ihr Feedback hilft bei der Priorisierung.",cm:[{who:"Maklerbüro, München",text:"80 % unserer Erstkontakte laufen über WhatsApp."}]},
+{id:4,st:"review",area:"Organisation",votes:97,age:8,title:"Kanban-Ansicht für Team-Aufgaben",desc:"Aufgaben des Teams als Spalten nach Status sehen und per Drag & Drop verschieben.",pm:"Wir sammeln Anwendungsfälle: eher für Projekte, für Vermietung oder für den Verkaufsprozess?",cm:[{who:"Backoffice, Leipzig",text:"Wäre ideal für die Übergabe zwischen Akquise und Vertrieb."}]},
+{id:5,st:"planned",area:"KI",votes:131,age:20,title:"Sprachnotiz nach dem Termin als Aktivität",desc:"Nach der Besichtigung kurz ins Handy sprechen – onOffice macht daraus eine saubere Aktivität mit Stichpunkten.",pm:"Geplant als Erweiterung der App. Wir testen gerade, wie gut die Zusammenfassung Fachbegriffe erkennt.",cm:[{who:"Makler, Aachen",text:"Spart mir jeden Abend eine halbe Stunde Nachpflege."}]},
+{id:6,st:"review",area:"Service-Portal",votes:74,age:3,title:"Eigentümer-Report mit einem Klick",desc:"Monatlicher Bericht für Eigentümer mit Anfragen, Besichtigungen und Feedback – automatisch erstellt und verschickt.",pm:"Wir prüfen, ob das als Widget im Service-Portal oder als PDF-Versand besser passt.",cm:[{who:"Vertriebsleitung, Berlin",text:"Eigentümer fragen ständig nach dem Stand – das wäre top."}]},
+{id:7,st:"review",area:"Statistik",votes:58,age:1,title:"Prognose im Pipeline-Dashboard",desc:"Auf Basis der Deals abschätzen, welche Provisionen in den nächsten drei Monaten realistisch sind.",pm:"Neue Idee aus der Community. Wir schauen sie uns im nächsten Planungszyklus an.",cm:[]},
+{id:8,st:"done",area:"App",votes:242,age:40,title:"Push-Benachrichtigungen für Aufgaben",desc:"Hinweise auf neue und fällige Aufgaben direkt aufs Handy.",pm:"Umgesetzt im Februar-Release. Danke an alle, die dafür gestimmt haben!",cm:[{who:"Makler, Düsseldorf",text:"Nutze ich täglich."}]}
+];
+const ST={review:"In Prüfung",planned:"Geplant",work:"In Arbeit",done:"Umgesetzt"};
+const AREAS=["Alle","KI","App","Kommunikation","Organisation","Service-Portal","Statistik"];
+const MAX=5;
+const S={mine:[1,5],st:"all",area:"Alle",sort:"top",open:1,said:{}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+
+function chips(){
+  $("statusChips").innerHTML=[["all","Alle Ideen"],["review","In Prüfung"],["planned","Geplant"],["work","In Arbeit"],["done","Umgesetzt"]]
+    .map(([k,l])=>`<button type="button" class="chip" data-st="${k}" aria-pressed="${S.st===k}">${l}</button>`).join("");
+  $("areaChips").innerHTML='<span class="muted" style="font-size:14px;margin-right:4px">Bereich:</span>'+AREAS
+    .map(a=>`<button type="button" class="chip sm" data-area="${esc(a)}" aria-pressed="${S.area===a}">${esc(a)}</button>`).join("");
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sort===S.sort));
+}
+
+function render(){
+  chips();
+  const left=MAX-S.mine.length;
+  let list=IDEAS.filter(i=>(S.st==="all"||i.st===S.st)&&(S.area==="Alle"||i.area===S.area));
+  list.sort((a,b)=>S.sort==="top"?b.votes-a.votes:a.age-b.age);
+  $("empty").hidden=list.length>0;
+  $("list").innerHTML=list.map(i=>{
+    const on=S.mine.includes(i.id),done=i.st==="done",full=!on&&left<=0,op=S.open===i.id;
+    const cls=on?"on":done?"done":full?"full":"";
+    const lab=done?"Stimmen":on?"Ihre Stimme":full?"Keine Stimme frei":"Abstimmen";
+    const aria=(on?"Stimme zurücknehmen für ":"Abstimmen für ")+i.title;
+    return `<article class="card${op?" open":""}">
+<div class="card-row">
+<img src="${IMG(i.id)}" alt="" loading="lazy">
+<div class="card-body">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="status st-${i.st}">${ST[i.st]}</span><span class="muted" style="font-size:13px">${esc(i.area)}</span></div>
+<h3>${esc(i.title)}</h3>
+<p>${esc(i.desc)}</p>
+<button type="button" class="linkbtn" data-toggle="${i.id}" aria-expanded="${op}">${op?"Details schließen":"Details &amp; Kommentare ("+i.cm.length+")"}</button>
+</div>
+<div class="vote-wrap"><button type="button" class="vote ${cls}" data-vote="${i.id}" aria-pressed="${on}" aria-disabled="${full||done}" aria-label="${esc(aria)}">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+<span class="n">${i.votes+(on?1:0)}</span><span class="l">${lab}</span></button></div>
+</div>
+${op?`<div class="detail">
+<div>
+<span class="eyebrow">Update aus dem Produktmanagement</span>
+<p class="pm">${esc(i.pm)}</p>
+<span class="eyebrow" style="margin-top:8px">Aus der Community</span>
+${i.cm.map(c=>`<div class="cm"><b>${esc(c.who)}</b> · ${esc(c.text)}</div>`).join("")||'<p class="muted" style="margin:0;font-size:14px">Noch keine Kommentare.</p>'}
+</div>
+<div>
+<label class="f">Wie wichtig wäre das für Ihren Alltag?<select><option>Würde ich sofort nutzen</option><option>Wäre ein schönes Extra</option><option>Brauche ich eher nicht</option></select></label>
+<label class="f">Ihr Gedanke dazu <span class="muted" style="font-weight:400">optional</span><textarea placeholder="Wofür würden Sie es einsetzen? Was darf auf keinen Fall fehlen?"></textarea></label>
+${S.said[i.id]?'<p class="ok" role="status">Danke! Ihr Kommentar ist beim Produktmanagement angekommen.</p>':""}
+<button type="button" class="btn" data-send="${i.id}">Kommentar senden</button>
+</div>
+</div>`:""}
+</article>`;
+  }).join("");
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const d=b.dataset;
+  if(d.sort){S.sort=d.sort;render();}
+  else if(d.st){S.st=d.st;render();}
+  else if(d.area){S.area=d.area;render();}
+  else if(d.toggle){const id=+d.toggle;S.open=S.open===id?null:id;render();}
+  else if(d.vote){
+    const id=+d.vote,i=IDEAS.find(x=>x.id===id);if(i.st==="done")return;
+    if(S.mine.includes(id))S.mine=S.mine.filter(x=>x!==id);
+    else if(S.mine.length<MAX)S.mine.push(id);
+    render();
+  }
+  else if(d.send){S.said[+d.send]=true;render();}
+});
+$("ideaForm").addEventListener("submit",e=>{e.preventDefault();e.target.reset();e.target.hidden=true;$("ideaDone").hidden=false;});
+$("ideaAgain").addEventListener("click",()=>{$("ideaDone").hidden=true;$("ideaForm").hidden=false;});
+render();
+</script>
+</body>
+</html>
