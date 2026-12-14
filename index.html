@@ -83,14 +83,22 @@ label.f textarea{padding:12px 14px;min-height:96px;height:auto;resize:vertical}
 .idea{background:#102027;color:#fff}
 .idea h2{color:#fff}
 .idea label.f{color:#fff}
-.idea label.f input,.idea label.f textarea{border:0;color:#102027}
+.idea label.f input,.idea label.f textarea,.idea label.f select{border:0;color:#102027}
 .idea .btn{background:#FEC600;border-color:#FEC600;color:#102027}
 .idea .ghost{align-self:flex-start;min-height:44px;padding:8px 22px;border:1px solid #fff;border-radius:32px;background:transparent;color:#fff;font-size:15px;font-weight:500}
 footer{background:#102027;color:#d8d8d8}
 footer .wrap{padding:32px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:14px}
 .wordmark{font-weight:600;font-size:22px;color:#fff}.wordmark span{color:#3F9DE4}
 [hidden]{display:none!important}
-@media (max-width:640px){.hero h1{font-size:38px}.card-row img{flex-basis:100%;width:100%;height:160px;min-height:0}.vote-wrap{flex-basis:100%;padding:0 24px 22px;justify-content:flex-start}.vote{width:100%;min-height:64px;flex-direction:row;gap:10px}}
+.st-new{background:#fff;color:#102027;border:1px dashed #6b6b6b}
+.seg .cnt{display:inline-block;margin-left:6px;min-width:22px;padding:0 6px;border-radius:11px;background:#FEC600;color:#102027;font-size:12px;line-height:20px}
+.bulb{flex:0 0 180px;width:180px;min-height:180px;display:grid;place-items:center;background:#e3f1fc;color:#102027}
+.cta{background:#102027;color:#fff;border-radius:24px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta h3{color:#fff;font-size:20px;line-height:1.35;font-weight:600}
+.cta p{margin:4px 0 0;font-size:15px;line-height:1.5;color:#d8d8d8}
+.cta a{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border-radius:32px;background:#FEC600;color:#102027;font-weight:600;text-decoration:none}
+.intro{margin:-8px 0 0;font-size:15px;color:#6b6b6b}
+@media (max-width:640px){.hero h1{font-size:38px}.bulb{flex-basis:100%;width:100%;min-height:120px}.card-row img{flex-basis:100%;width:100%;height:160px;min-height:0}.vote-wrap{flex-basis:100%;padding:0 24px 22px;justify-content:flex-start}.vote{width:100%;min-height:64px;flex-direction:row;gap:10px}}
 </style>
 </head>
 <body>
@@ -118,12 +126,15 @@ footer .wrap{padding:32px 24px;display:flex;flex-wrap:wrap;justify-content:space
 <main class="wrap">
 <div class="col">
 <div class="bar">
-<h2>Ideen auf dem Tisch</h2>
-<div class="seg" role="group" aria-label="Sortierung">
+<h2 id="listTitle">Ideen aus dem Produktmanagement</h2>
+<div class="seg" role="group" aria-label="Ansicht">
 <button type="button" data-sort="top" aria-pressed="true">Beliebteste</button>
 <button type="button" data-sort="new" aria-pressed="false">Neueste</button>
+<button type="button" data-sort="community" aria-pressed="false">Eure Ideen<span class="cnt" id="commCount"></span></button>
 </div>
 </div>
+<p class="intro" id="intro">Diese Themen prüft, plant oder entwickelt unser Produktmanagement gerade.</p>
+<div class="cta" id="cta" hidden><div><h3>Ihre Idee fehlt?</h3><p>Schlagen Sie sie vor – die Community stimmt mit ab, die besten Ideen prüft das Produktmanagement.</p></div><a href="#idee">Eigene Idee vorschlagen</a></div>
 <div class="chips" id="statusChips"></div>
 <div class="chips" id="areaChips"><span class="muted" style="font-size:14px;margin-right:4px">Bereich:</span></div>
 <p class="empty" id="empty" hidden>Zu dieser Auswahl gibt es gerade keine Ideen.</p>
@@ -134,14 +145,15 @@ footer .wrap{padding:32px 24px;display:flex;flex-wrap:wrap;justify-content:space
 <section class="box">
 <h2>So funktioniert es</h2>
 <ol class="steps">
-<li><span>1</span>Ideen ansehen und nach Status oder Bereich filtern</li>
+<li><span>1</span>Ideen vom Produktmanagement oder unter „Eure Ideen“ ansehen</li>
 <li><span>2</span>Bis zu 5 Stimmen auf Ihre Favoriten verteilen</li>
-<li><span>3</span>Kurz sagen, wofür Sie die Funktion bräuchten</li>
+<li><span>3</span>Eigene Idee einreichen – die Community stimmt mit ab</li>
 </ol>
 </section>
 <section class="box">
 <h2>Was die Status bedeuten</h2>
 <div class="legend">
+<div><span class="status st-new">Neu eingereicht</span> Idee aus der Community, noch nicht gesichtet.</div>
 <div><span class="status st-review">In Prüfung</span> Wir sammeln Bedarf und Feedback.</div>
 <div><span class="status st-planned">Geplant</span> Steht auf der Planung, Details offen.</div>
 <div><span class="status st-work">In Arbeit</span> Wird gerade entwickelt.</div>
@@ -151,11 +163,12 @@ footer .wrap{padding:32px 24px;display:flex;flex-wrap:wrap;justify-content:space
 <section class="box idea" id="idee">
 <h2>Eigene Idee vorschlagen</h2>
 <div id="ideaDone" hidden style="display:flex;flex-direction:column;gap:12px">
-<p role="status" style="margin:0;font-size:15px;line-height:1.6">Danke! Ihre Idee wird vom Produktmanagement gesichtet und erscheint nach Prüfung hier im Board.</p>
+<p role="status" style="margin:0;font-size:15px;line-height:1.6">Danke! Ihre Idee steht jetzt unter „Eure Ideen“ – die Community kann ab sofort abstimmen.</p>
 <button type="button" class="ghost" id="ideaAgain">Weitere Idee</button>
 </div>
 <form id="ideaForm" style="display:flex;flex-direction:column;gap:12px">
 <label class="f">Titel<input name="t" placeholder="z. B. Serienbrief direkt aus der App"></label>
+<label class="f">Bereich<select name="a"><option>KI</option><option>App</option><option>Kommunikation</option><option>Organisation</option><option>Service-Portal</option><option>Statistik</option></select></label>
 <label class="f">Was soll es lösen?<textarea name="d"></textarea></label>
 <button type="submit" class="btn">Idee einreichen</button>
 </form>
@@ -165,7 +178,7 @@ footer .wrap{padding:32px 24px;display:flex;flex-wrap:wrap;justify-content:space
 
 <footer>
 <div class="wrap">
-<span style="display:flex;align-items:center;gap:16px"><span class="wordmark">on<span>Office</span></span><span>Community-Ideen</span></span>
+<span style="display:flex;align-items:center;gap:16px"><img src="https://raw.githubusercontent.com/ve1ntinueve/release-feedback/main/onoffice-logo.png" alt="onOffice" style="height:32px;width:auto;display:block;filter:brightness(0) invert(1)"><span>Community-Ideen</span></span>
 <span>Prototyp mit Beispielideen – keine echten Planungsstände.</span>
 </div>
 </footer>
@@ -182,10 +195,18 @@ const IDEAS=[
 {id:7,st:"review",area:"Statistik",votes:58,age:1,title:"Prognose im Pipeline-Dashboard",desc:"Auf Basis der Deals abschätzen, welche Provisionen in den nächsten drei Monaten realistisch sind.",pm:"Neue Idee aus der Community. Wir schauen sie uns im nächsten Planungszyklus an.",cm:[]},
 {id:8,st:"done",area:"App",votes:242,age:40,title:"Push-Benachrichtigungen für Aufgaben",desc:"Hinweise auf neue und fällige Aufgaben direkt aufs Handy.",pm:"Umgesetzt im Februar-Release. Danke an alle, die dafür gestimmt haben!",cm:[{who:"Makler, Düsseldorf",text:"Nutze ich täglich."}]}
 ];
-const ST={review:"In Prüfung",planned:"Geplant",work:"In Arbeit",done:"Umgesetzt"};
+const COMM=[
+{id:101,st:"new",area:"App",votes:88,age:1,who:"Maklerbüro, Köln",title:"Exposé per QR-Code bei der Besichtigung",desc:"Vor Ort einen QR-Code zeigen, Interessenten scannen ihn und bekommen das Exposé – inklusive Kontaktdaten direkt im CRM.",cm:[{who:"Makler, Bonn",text:"Spart das Ausdrucken komplett."}]},
+{id:102,st:"new",area:"Organisation",votes:61,age:3,who:"Teamleitung, Stuttgart",title:"Urlaubsvertretung mit einem Klick",desc:"Alle offenen Aufgaben, Termine und Kontakte für einen Zeitraum an eine Kollegin übergeben – und danach automatisch zurück.",cm:[]},
+{id:103,st:"review",area:"Kommunikation",votes:47,age:6,who:"Makler, Freiburg",title:"Serienbrief direkt aus der App",desc:"Eine Nachricht an alle Interessenten eines Objekts schicken, auch unterwegs vom Handy.",pm:"Danke für die Idee! Wir schauen uns gerade an, wie oft das gebraucht wird – Stimmen helfen uns dabei.",cm:[{who:"Außendienst, Kassel",text:"Gerade bei Preisänderungen sehr praktisch."}]},
+{id:104,st:"new",area:"KI",votes:23,age:2,who:"Backoffice, Dresden",title:"KI prüft Unterlagen auf Vollständigkeit",desc:"Hochgeladene Dokumente (Grundriss, Energieausweis, Grundbuch) automatisch prüfen und fehlende Unterlagen melden.",cm:[]}
+];
+const ST={new:"Neu eingereicht",review:"In Prüfung",planned:"Geplant",work:"In Arbeit",done:"Umgesetzt"};
 const AREAS=["Alle","KI","App","Kommunikation","Organisation","Service-Portal","Statistik"];
 const MAX=5;
 const S={mine:[1,5],st:"all",area:"Alle",sort:"top",open:1,said:{}};
+let NEXT=200;
+const BULB='<div class="bulb" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"></path></svg></div>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $=id=>document.getElementById(id);
 
@@ -195,13 +216,19 @@ function chips(){
   $("areaChips").innerHTML='<span class="muted" style="font-size:14px;margin-right:4px">Bereich:</span>'+AREAS
     .map(a=>`<button type="button" class="chip sm" data-area="${esc(a)}" aria-pressed="${S.area===a}">${esc(a)}</button>`).join("");
   document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sort===S.sort));
+  const comm=S.sort==="community";
+  $("statusChips").hidden=comm; $("cta").hidden=!comm;
+  $("commCount").textContent=COMM.length;
+  $("listTitle").textContent=comm?"Eure Ideen":"Ideen aus dem Produktmanagement";
+  $("intro").textContent=comm?"Vorschläge von Kundinnen und Kunden. Stimmen Sie ab – die beliebtesten Ideen sichtet das Produktmanagement zuerst.":"Diese Themen prüft, plant oder entwickelt unser Produktmanagement gerade.";
 }
 
 function render(){
   chips();
   const left=MAX-S.mine.length;
-  let list=IDEAS.filter(i=>(S.st==="all"||i.st===S.st)&&(S.area==="Alle"||i.area===S.area));
-  list.sort((a,b)=>S.sort==="top"?b.votes-a.votes:a.age-b.age);
+  const comm=S.sort==="community";
+  let list=(comm?COMM:IDEAS).filter(i=>(comm||S.st==="all"||i.st===S.st)&&(S.area==="Alle"||i.area===S.area));
+  list.sort((a,b)=>((b.who==="Ihnen")-(a.who==="Ihnen"))||(S.sort==="new"?a.age-b.age:b.votes-a.votes));
   $("empty").hidden=list.length>0;
   $("list").innerHTML=list.map(i=>{
     const on=S.mine.includes(i.id),done=i.st==="done",full=!on&&left<=0,op=S.open===i.id;
@@ -210,9 +237,9 @@ function render(){
     const aria=(on?"Stimme zurücknehmen für ":"Abstimmen für ")+i.title;
     return `<article class="card${op?" open":""}">
 <div class="card-row">
-<img src="${IMG(i.id)}" alt="" loading="lazy">
+${i.who?BULB:`<img src="${IMG(i.id)}" alt="" loading="lazy">`}
 <div class="card-body">
-<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="status st-${i.st}">${ST[i.st]}</span><span class="muted" style="font-size:13px">${esc(i.area)}</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="status st-${i.st}">${ST[i.st]}</span><span class="muted" style="font-size:13px">${esc(i.area)}${i.who?" · eingereicht von "+esc(i.who):""}</span></div>
 <h3>${esc(i.title)}</h3>
 <p>${esc(i.desc)}</p>
 <button type="button" class="linkbtn" data-toggle="${i.id}" aria-expanded="${op}">${op?"Details schließen":"Details &amp; Kommentare ("+i.cm.length+")"}</button>
@@ -224,7 +251,7 @@ function render(){
 ${op?`<div class="detail">
 <div>
 <span class="eyebrow">Update aus dem Produktmanagement</span>
-<p class="pm">${esc(i.pm)}</p>
+<p class="pm">${esc(i.pm||"Noch nicht gesichtet. Je mehr Stimmen, desto eher schaut sich das Produktmanagement die Idee an.")}</p>
 <span class="eyebrow" style="margin-top:8px">Aus der Community</span>
 ${i.cm.map(c=>`<div class="cm"><b>${esc(c.who)}</b> · ${esc(c.text)}</div>`).join("")||'<p class="muted" style="margin:0;font-size:14px">Noch keine Kommentare.</p>'}
 </div>
@@ -247,14 +274,24 @@ document.addEventListener("click",e=>{
   else if(d.area){S.area=d.area;render();}
   else if(d.toggle){const id=+d.toggle;S.open=S.open===id?null:id;render();}
   else if(d.vote){
-    const id=+d.vote,i=IDEAS.find(x=>x.id===id);if(i.st==="done")return;
+    const id=+d.vote,i=IDEAS.concat(COMM).find(x=>x.id===id);if(i.st==="done")return;
     if(S.mine.includes(id))S.mine=S.mine.filter(x=>x!==id);
     else if(S.mine.length<MAX)S.mine.push(id);
     render();
   }
   else if(d.send){S.said[+d.send]=true;render();}
 });
-$("ideaForm").addEventListener("submit",e=>{e.preventDefault();e.target.reset();e.target.hidden=true;$("ideaDone").hidden=false;});
+$("ideaForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=e.target,el=f.elements,t=el.t.value.trim();
+  if(!t){el.t.focus();return;}
+  const id=NEXT++;
+  COMM.unshift({id,st:"new",area:el.a.value,votes:0,age:0,who:"Ihnen",title:t,desc:el.d.value.trim()||"Noch keine Beschreibung.",cm:[]});
+  if(S.mine.length<MAX)S.mine.push(id);
+  f.reset();f.hidden=true;$("ideaDone").hidden=false;
+  S.sort="community";S.st="all";S.area="Alle";S.open=id;render();
+  $("listTitle").scrollIntoView({behavior:"smooth",block:"start"});
+});
 $("ideaAgain").addEventListener("click",()=>{$("ideaDone").hidden=true;$("ideaForm").hidden=false;});
 render();
 </script>
